@@ -2,6 +2,14 @@
   "name": "docuchat-ai",
   "private": true,
   "version": "1.0.0",
+  "description": "Client-side RAG Document Q&A App built with React, TypeScript, Vite, pdfjs-dist, and Google Gemini.",
+  "author": "Tuhin Paul (https://github.com/TAPRB)",
+  "license": "MIT",
+  "homepage": "https://docuchat-ai-imoj.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TAPRB/docuchat-ai.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

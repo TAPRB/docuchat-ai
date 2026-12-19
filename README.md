@@ -182,3 +182,18 @@ npm run preview
 - **`pdfjs-dist`** (client-side PDF parsing via ES module worker)
 - **`@google/genai`** (official Google Gemini SDK)
 - **`lucide-react`** (icons)
+
+---
+
+## Author
+
+**Tuhin Paul**
+- GitHub: [@TAPRB](https://github.com/TAPRB)
+- Repository: [TAPRB/docuchat-ai](https://github.com/TAPRB/docuchat-ai)
+- Live Demo: [docuchat-ai-imoj.vercel.app](https://docuchat-ai-imoj.vercel.app)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE) — Copyright © 2026 Tuhin Paul.

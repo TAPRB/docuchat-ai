@@ -260,7 +260,15 @@ export const ChatView: React.FC<ChatViewProps> = ({
         </div>
         <div className="composer-hint">
           Press <strong>Enter</strong> to send · <strong>Shift + Enter</strong> for new line ·
-          Answers are strictly grounded in the top 3 retrieved chunks
+          Answers are strictly grounded in the top 3 retrieved chunks · Built by{' '}
+          <a
+            href="https://github.com/TAPRB/docuchat-ai"
+            target="_blank"
+            rel="noreferrer"
+            className="footer-credit-link"
+          >
+            Tuhin Paul
+          </a>
         </div>
       </div>
     </main>

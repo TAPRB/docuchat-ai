@@ -1,3 +1,7 @@
+/**
+ * DocuChat AI — Client-Side RAG Document Q&A App
+ * Developer: Tuhin Paul (@TAPRB) — https://github.com/TAPRB/docuchat-ai
+ */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { DocumentSidebar } from './components/DocumentSidebar';
