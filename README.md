@@ -161,6 +161,14 @@ npm run build
 npm run preview
 ```
 
+### Automated Unit Tests
+
+Run the Vitest suite covering the overlapping chunker, hybrid BM25 + TF-IDF retriever, citation parser, prompt builder, and anti-hallucination fallback detection:
+
+```bash
+npm test
+```
+
 ---
 
 ## Deploy to Vercel
@@ -187,7 +195,10 @@ npm run preview
 
 ## Author
 
-**Tuhin Paul**
+**Tuhin Paul** — Frontend Lead & UI Architect (Senior Associate)  
+10+ years of experience specializing in React.js, TypeScript, Redux, and AI/RAG UI integration · Kolkata, India
+
+- LinkedIn: [linkedin.com/in/tuhin-paul-b4962147](https://www.linkedin.com/in/tuhin-paul-b4962147/)
 - GitHub: [@TAPRB](https://github.com/TAPRB)
 - Repository: [TAPRB/docuchat-ai](https://github.com/TAPRB/docuchat-ai)
 - Live Demo: [docuchat-ai-imoj.vercel.app](https://docuchat-ai-imoj.vercel.app)
