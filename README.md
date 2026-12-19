@@ -1,5 +1,7 @@
 # DocuChat AI — Client-Side RAG Demo
 
+**[Live Demo](https://docuchat-ai-imoj.vercel.app)** · **[GitHub Repository](https://github.com/TAPRB/docuchat-ai)**
+
 A clean, modern **Retrieval-Augmented Generation (RAG)** web app built with **React**, **TypeScript**, **Vite**, **`pdfjs-dist`**, and the **Google Gemini API (`@google/genai`)**.
 
 Upload any **PDF** or **TXT** document (or load the built-in sample banking policy) and ask questions. Every step of parsing, chunking, and retrieval runs **100% locally in your browser**, and answers stream directly from Gemini with clickable inline source citations and strict anti-hallucination guardrails.
