@@ -21,6 +21,58 @@ Upload any **PDF** or **TXT** document (or load the built-in sample banking poli
 
 ---
 
+## User Manual (How to Use DocuChat AI)
+
+Whether you're opening the **[Live Demo](https://docuchat-ai-imoj.vercel.app)** or running locally, follow these steps:
+
+### 1. Add a Gemini API Key *(Live Demo)*
+- If you see the amber **"Gemini API key not configured"** banner, get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
+- Open the left sidebar (panel icon in the top-left if collapsed), click **Set key** at the bottom, and paste your key.
+- Your key is kept **in memory only** for the current browser tab — it is never saved to `localStorage`, cookies, or sent to any third-party server other than Google's Gemini API.
+- *(When running locally, put `VITE_GEMINI_API_KEY=...` in `.env` and restart Vite so you don't need to paste it each time.)*
+
+### 2. Load a Document
+- **Upload your own file:** Drag and drop any text-based **`.pdf`** or **`.txt`** file (max **25 MB**) onto the upload box, or click it to browse your device. Parsing runs 100% locally in your browser.
+- **Try instantly:** Click **Load Sample Banking Policy (NovaBank 2026)** to load a built-in 1,455-word policy document (3 overlapping chunks).
+- Once indexed, the left sidebar shows **Pages**, **Words**, **Chunks**, and a clickable **Document Chunks** preview list.
+
+### 3. Ask Questions
+- Click any suggested starter prompt **or** type your question in the bottom composer.
+- Press **Enter** to send (**Shift + Enter** adds a new line).
+- Answers stream in real time with a green **`Grounded in N retrieved chunks · M cited`** badge and response latency. Use the red **Stop** button to halt generation mid-stream.
+
+### 4. Verify Citations & Inspect Retrieved Context
+- Click any inline **`[Chunk N]`** chip inside an answer to automatically open the right-hand **Retrieved Context** drawer, scroll to that chunk, and highlight it.
+- Inside the drawer you can inspect:
+  - **Active Query** and client-side retrieval time (typically `< 2 ms`).
+  - **Top 3 Chunks Sent to Gemini** with normalized match %, **BM25** and **TF-IDF cosine** scores, page numbers, and word ranges.
+  - **Highlighted Query Terms** matched inside each chunk.
+  - **View exact prompt sent to Gemini** (expandable at the bottom of the drawer) to audit the full RAG payload.
+- You can also click **Retrieved Context** in the top header or **Inspect 3 retrieved chunks** below any answer to toggle the drawer manually.
+
+### 5. Test the Anti-Hallucination Guardrail
+- Ask something **not** covered in the document — for example, *"What is NovaBank's stock ticker symbol?"* or *"Who won the 2022 FIFA World Cup?"*
+- Instead of guessing from general knowledge, the app shows an amber **`Anti-hallucination guard · Not found in document`** card with:
+  > *"I could not find the answer to this question in the provided document."*
+
+### 6. Controls & Tips
+- **Replace / Remove Document:** Use the compact upload box in the left sidebar or click the trash icon on the document card (resets the chat automatically).
+- **New Chat:** Click **New Chat** in the top bar to clear conversation history while keeping the same document loaded.
+- **Copy Answer:** Click **Copy** under any AI message to copy its Markdown text.
+- **Light / Dark Mode:** Toggle the moon/sun icon in the top-right corner (preference is saved locally).
+
+### Troubleshooting
+
+| Issue | Fix |
+| --- | --- |
+| *"No selectable text was found in this PDF"* | The PDF is scanned/image-only. Upload a text-based PDF or a `.txt` file (OCR is not performed client-side). |
+| *"File exceeds the 25 MB limit"* | Compress or split the PDF, or extract the relevant text into a `.txt` file. |
+| *Invalid API key / 401 / 403* | Double-check your key from [Google AI Studio](https://aistudio.google.com/apikey) (no extra spaces). If editing `.env`, restart `npm run dev`. |
+| *Rate limit reached (429)* | Free-tier Gemini keys have per-minute limits. Wait ~30–60 seconds and retry. |
+| *Model not found (404)* | Ensure your key has access to `gemini-3.5-flash-lite` (configured in `src/services/gemini.ts`). |
+
+---
+
 ## RAG Architecture
 
 ```mermaid
